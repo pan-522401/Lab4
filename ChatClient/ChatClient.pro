@@ -8,10 +8,12 @@ TARGET = ChatClient
 TEMPLATE = app
 
 SOURCES += \
+    chatclient.cpp \
     main.cpp \
     mainwindow.cpp
 
 HEADERS += \
+    chatclient.h \
     mainwindow.h
 
 FORMS += \
