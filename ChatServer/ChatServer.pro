@@ -8,11 +8,15 @@ TARGET = ChatServer
 TEMPLATE = app
 
 SOURCES += \
+    chatserver.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    serverworker.cpp
 
 HEADERS += \
-    mainwindow.h
+    chatserver.h \
+    mainwindow.h \
+    serverworker.h
 
 FORMS += \
     mainwindow.ui
