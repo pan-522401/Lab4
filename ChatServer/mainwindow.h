@@ -15,7 +15,12 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void on_startStopButton_clicked();
+
 private:
+    void logMessage(const QString &msg);
+
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

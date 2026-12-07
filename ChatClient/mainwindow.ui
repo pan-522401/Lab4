@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>491</width>
+    <height>273</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -37,24 +37,24 @@
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
-      <widget class="QWidget" name="loginPage">
+      <widget class="QWidget" name="chatPage">
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout">
           <item>
-           <widget class="QTextEdit" name="textEdit"/>
+           <widget class="QTextEdit" name="roomTexitEdit"/>
           </item>
           <item>
-           <widget class="QListWidget" name="listWidget"/>
+           <widget class="QListWidget" name="userListWidget"/>
           </item>
          </layout>
         </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_2">
           <item>
-           <widget class="QLineEdit" name="lineEdit"/>
+           <widget class="QLineEdit" name="sayLineEdit"/>
           </item>
           <item>
            <widget class="QPushButton" name="sayButton">
@@ -74,7 +74,7 @@
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="chatPage">
+      <widget class="QWidget" name="loginPage">
        <layout class="QHBoxLayout" name="horizontalLayout_3">
         <item>
          <spacer name="horizontalSpacer">
@@ -160,7 +160,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
+     <width>491</width>
      <height>21</height>
     </rect>
    </property>
