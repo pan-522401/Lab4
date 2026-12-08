@@ -4,6 +4,7 @@
 #include <QTcpServer>
 #include <QObject>
 #include <QVector>
+#include <QJsonObject>
 #include "serverworker.h"
 
 class ChatServer : public QTcpServer
@@ -20,6 +21,8 @@ signals:
 
 public slots:
     void stopServer();
+    void jsonReceived(ServerWorker *sender, const QJsonObject &docObj);
+    void broadcast(const QJsonObject &message, ServerWorker *exclude);
 
 private:
     QVector<ServerWorker *> m_clients;

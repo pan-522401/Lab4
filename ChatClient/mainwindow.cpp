@@ -40,7 +40,7 @@ void MainWindow::on_logoutButton_clicked()
 void MainWindow::connectedToServer()
 {
     ui->stackedWidget->setCurrentWidget(ui->chatPage);
-    m_chatClient->sendMessage(ui->usenameEdit->text(), "newuser");
+    m_chatClient->sendMessage(ui->usenameEdit->text(), "login");
 }
 
 void MainWindow::messageReceived(const QString &text)
