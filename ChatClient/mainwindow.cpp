@@ -3,6 +3,8 @@
 #include "chatclient.h"
 #include <QHostAddress>
 #include <QJsonValue>
+#include <QJsonArray>
+#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -36,7 +38,14 @@ void MainWindow::on_sayButton_clicked()
 
 void MainWindow::on_logoutButton_clicked()
 {
+    m_chatClient->disconnectFromHost();
     ui->stackedWidget->setCurrentWidget(ui->loginPage);
+
+    for (auto aItem : ui->userListWidget->findItems(ui->usernameEdit->text(), Qt::MatchExactly)) {
+        qDebug("remove");
+        ui->userListWidget->removeItemWidget(aItem);
+        delete aItem;
+    }
 }
 
 void MainWindow::connectedToServer()
@@ -68,10 +77,31 @@ void MainWindow::jsonReceived(const QJsonObject &docObj)
         if (usernameVal.isNull() || !usernameVal.isString())
             return;
         userJoined(usernameVal.toString());
+    } else if (typeVal.toString().compare("userdisconnected", Qt::CaseInsensitive) == 0) {
+        const QJsonValue usernameVal = docObj.value("username");
+        if (usernameVal.isNull() || !usernameVal.isString())
+            return;
+        userLeft(usernameVal.toString());
+    } else if (typeVal.toString().compare("userlist", Qt::CaseInsensitive) == 0) {
+        const QJsonValue userlistVal = docObj.value("userlist");
+        if (userlistVal.isNull() || !userlistVal.isArray())
+            return;
+        ui->userListWidget->clear();
+        for (auto item : userlistVal.toArray()) {
+            ui->userListWidget->addItem(item.toString());
+        }
     }
 }
 
-void MainWindow::userJoined(const QString &username)
+void MainWindow::userJoined(const QString &user)
 {
-    ui->userListWidget->addItem(username);
+    ui->userListWidget->addItem(user);
+}
+
+void MainWindow::userLeft(const QString &user)
+{
+    for (auto aItem : ui->userListWidget->findItems(user, Qt::MatchExactly)) {
+        ui->userListWidget->removeItemWidget(aItem);
+        delete aItem;
+    }
 }

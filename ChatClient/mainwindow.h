@@ -26,7 +26,8 @@ private slots:
     void jsonReceived(const QJsonObject &docObj);
 
 private:
-    void userJoined(const QString &username);
+    void userJoined(const QString &user);
+    void userLeft(const QString &user);
 
     Ui::MainWindow *ui;
     ChatClient *m_chatClient;
