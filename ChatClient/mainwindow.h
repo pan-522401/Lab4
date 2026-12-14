@@ -22,9 +22,12 @@ private slots:
     void on_logoutButton_clicked();
 
     void connectedToServer();
-    void messageReceived(const QString &text);
+    void messageReceived(const QString &sender, const QString &text);
+    void jsonReceived(const QJsonObject &docObj);
 
 private:
+    void userJoined(const QString &username);
+
     Ui::MainWindow *ui;
     ChatClient *m_chatClient;
 };

@@ -56,7 +56,7 @@ void ChatServer::jsonReceived(ServerWorker *sender, const QJsonObject &docObj)
         sender->setUserName(usernameVal.toString());
         QJsonObject connectedMessage;
         connectedMessage["type"] = "newuser";
-        connectedMessage["text"] = usernameVal.toString();
+        connectedMessage["username"] = usernameVal.toString();
         broadcast(connectedMessage, sender);
     }
 }

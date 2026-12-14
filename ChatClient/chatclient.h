@@ -4,16 +4,19 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QHostAddress>
+#include <QJsonObject>
 
 class ChatClient : public QObject
 {
     Q_OBJECT
 public:
     explicit ChatClient(QObject *parent = nullptr);
+    void disconnectFromHost();
 
 signals:
     void connected();
     void messageReceived(const QString &message);
+    void jsonReceived(const QJsonObject &docObj);
 
 private:
     QTcpSocket *m_clientSocket;
